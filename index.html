@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Bank Exams Study Guide 🏦</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1a6eb5">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Bank Guide">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#5b9bd5;--blue-l:#e8f2fc;--blue-d:#1a4e8a;
+  --teal:#4bc9b0;--teal-l:#e2f8f4;--teal-d:#1a7a66;
+  --purp:#9b7fe8;--purp-l:#ede8fd;--purp-d:#5030a0;
+  --yell:#fde68a;--yell-l:#fef9e0;--yell-d:#a06a00;
+  --pink:#f7a8c4;--pink-l:#fde8f0;--pink-d:#c2406a;
+  --mint:#8dd8b8;--mint-l:#e4f7ef;--mint-d:#237a56;
+  --peach:#ffb894;--peach-l:#fff0e6;--peach-d:#b05000;
+  --sky:#a8d8f7;--sky-l:#e0f3ff;--sky-d:#1a6eb5;
+  --cream:#f5faff;--text:#1e2d45;--soft:#5a7a9a;
+  --sh:rgba(26,78,138,0.10);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--text);min-height:100vh;
+  background-image:radial-gradient(circle at 8% 15%,rgba(91,155,213,.12) 0%,transparent 38%),
+  radial-gradient(circle at 92% 85%,rgba(75,201,176,.11) 0%,transparent 38%),
+  radial-gradient(circle at 50% 50%,rgba(155,127,232,.07) 0%,transparent 55%);}
+
+.deco{position:fixed;font-size:1.7rem;opacity:.10;pointer-events:none;z-index:0;animation:fl 5s ease-in-out infinite;}
+.deco:nth-child(2){animation-delay:.9s;top:18%;left:5%;}
+.deco:nth-child(3){animation-delay:1.8s;top:40%;right:4%;}
+.deco:nth-child(4){animation-delay:2.7s;top:65%;left:8%;}
+.deco:nth-child(5){animation-delay:3.6s;bottom:12%;right:7%;}
+.deco:nth-child(6){animation-delay:.5s;top:8%;right:12%;}
+.deco:nth-child(7){animation-delay:2.2s;bottom:30%;left:3%;}
+@keyframes fl{0%,100%{transform:translateY(0) rotate(-4deg);}50%{transform:translateY(-11px) rotate(4deg);}}
+
+header{text-align:center;padding:2.4rem 1rem 1rem;position:relative;z-index:1;}
+.hico{font-size:3.2rem;display:block;animation:bou 2.2s ease-in-out infinite;}
+@keyframes bou{0%,100%{transform:translateY(0);}50%{transform:translateY(-9px);}}
+header h1{font-family:'Quicksand',sans-serif;font-size:2rem;font-weight:700;
+  background:linear-gradient(130deg,#1a4e8a,#1a7a66,#5030a0);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.2;}
+header p{font-size:.86rem;color:var(--soft);margin-top:.4rem;font-weight:600;}
+
+.ov-wrap{max-width:680px;margin:.7rem auto 0;padding:0 1rem;}
+.ov-card{background:white;border-radius:16px;padding:.9rem 1.3rem;box-shadow:0 3px 14px var(--sh);
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+.ov-lbl{font-size:.82rem;font-weight:700;color:var(--soft);white-space:nowrap;}
+.ov-bar-w{flex:1;min-width:100px;background:#e8f2fc;border-radius:999px;height:9px;overflow:hidden;}
+.ov-bar-f{height:9px;border-radius:999px;background:linear-gradient(90deg,#5b9bd5,#4bc9b0,#9b7fe8);transition:width .6s;}
+.ov-stat{font-size:.82rem;font-weight:800;color:var(--blue-d);white-space:nowrap;}
+.ov-pct{font-size:.82rem;font-weight:800;color:var(--teal-d);white-space:nowrap;}
+.ov-reset{font-size:.73rem;font-weight:700;color:var(--soft);cursor:pointer;padding:4px 10px;
+  border:1.5px solid #c8dff5;border-radius:999px;background:none;transition:all .2s;font-family:'Nunito',sans-serif;}
+.ov-reset:hover{background:var(--blue-l);color:var(--blue-d);}
+
+nav{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;padding:.9rem 1rem 1.1rem;position:relative;z-index:1;}
+.nbtn{padding:8px 16px;border-radius:999px;border:2px solid #d0e4f5;font-family:'Nunito',sans-serif;
+  font-size:.82rem;font-weight:800;cursor:pointer;transition:all .2s;background:white;color:var(--soft);
+  box-shadow:0 2px 8px var(--sh);}
+.nbtn:hover{transform:translateY(-2px);}
+.nbtn[data-t="pattern"]{border-color:var(--sky);}    .nbtn[data-t="pattern"].active{background:var(--sky-l);color:var(--sky-d);}
+.nbtn[data-t="syllabus"]{border-color:var(--purp);}  .nbtn[data-t="syllabus"].active{background:var(--purp-l);color:var(--purp-d);}
+.nbtn[data-t="quant"]{border-color:var(--yell);}     .nbtn[data-t="quant"].active{background:var(--yell-l);color:var(--yell-d);}
+.nbtn[data-t="reasoning"]{border-color:var(--purp);} .nbtn[data-t="reasoning"].active{background:var(--purp-l);color:var(--purp-d);}
+.nbtn[data-t="english"]{border-color:var(--pink);}   .nbtn[data-t="english"].active{background:var(--pink-l);color:var(--pink-d);}
+.nbtn[data-t="banking"]{border-color:var(--teal);}   .nbtn[data-t="banking"].active{background:var(--teal-l);color:var(--teal-d);}
+.nbtn[data-t="computer"]{border-color:var(--blue);}  .nbtn[data-t="computer"].active{background:var(--blue-l);color:var(--blue-d);}
+.nbtn[data-t="di"]{border-color:var(--mint);}        .nbtn[data-t="di"].active{background:var(--mint-l);color:var(--mint-d);}
+.nbtn[data-t="finance"]{border-color:var(--peach);}  .nbtn[data-t="finance"].active{background:var(--peach-l);color:var(--peach-d);}
+
+.nav-sep{display:flex;align-items:center;gap:6px;font-size:.73rem;font-weight:700;color:var(--soft);
+  padding:.2rem 0;width:100%;justify-content:center;}
+.nav-sep::before,.nav-sep::after{content:'';flex:1;max-width:60px;height:1px;background:#c8dff5;}
+
+main{max-width:960px;margin:0 auto;padding:0 1rem 4rem;position:relative;z-index:1;}
+.tab{display:none;}.tab.active{display:block;animation:fi .3s ease;}
+@keyframes fi{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+.shdr{display:flex;align-items:center;gap:12px;padding:1rem 1.3rem;border-radius:16px;
+  background:white;box-shadow:0 3px 14px var(--sh);margin-bottom:1.2rem;}
+.shdr .ico{font-size:2rem;}
+.shdr h2{font-family:'Quicksand',sans-serif;font-size:1.3rem;font-weight:700;}
+.shdr p{font-size:.8rem;color:var(--soft);font-weight:600;margin-top:2px;}
+
+/* ── EXAM PATTERN ── */
+.exam-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.1rem;}
+.etab{padding:7px 15px;border-radius:999px;border:2px solid #c8dff5;background:white;
+  font-family:'Nunito',sans-serif;font-size:.8rem;font-weight:800;cursor:pointer;color:var(--soft);transition:all .2s;}
+.etab.active{background:var(--blue-l);color:var(--blue-d);border-color:var(--blue);}
+.epanel{display:none;}.epanel.active{display:block;animation:fi .25s ease;}
+
+.stage-label{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:999px;
+  font-size:.76rem;font-weight:800;margin-bottom:.9rem;border:2px solid;}
+.sl-pre{background:var(--blue-l);color:var(--blue-d);border-color:var(--blue);}
+.sl-main{background:var(--teal-l);color:var(--teal-d);border-color:var(--teal);}
+
+.pat-table{width:100%;border-collapse:collapse;background:white;border-radius:14px;overflow:hidden;
+  box-shadow:0 3px 14px var(--sh);margin-bottom:1rem;font-size:.82rem;}
+.pat-table thead tr{background:linear-gradient(90deg,var(--blue-l),var(--teal-l));}
+.pat-table th{padding:9px 12px;text-align:left;font-weight:800;font-size:.77rem;color:var(--blue-d);}
+.pat-table td{padding:8px 12px;border-bottom:1px solid #edf4fc;font-weight:500;}
+.pat-table tr:last-child td{border-bottom:none;}
+.pat-table tr:hover td{background:#f5faff;}
+.chip{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.72rem;font-weight:700;}
+.cb{background:var(--blue-l);color:var(--blue-d);}
+.ct{background:var(--teal-l);color:var(--teal-d);}
+.cp{background:var(--purp-l);color:var(--purp-d);}
+.cy{background:var(--yell-l);color:var(--yell-d);}
+.cm{background:var(--mint-l);color:var(--mint-d);}
+.ck{background:var(--pink-l);color:var(--pink-d);}
+
+.note{margin:.7rem 0;background:var(--yell-l);border:1.5px dashed #e8b830;border-radius:9px;
+  padding:.55rem .85rem;font-size:.76rem;color:var(--yell-d);font-weight:600;line-height:1.5;}
+.info-box{background:var(--blue-l);border:1.5px solid #b0d0f0;border-radius:10px;
+  padding:.6rem 1rem;font-size:.78rem;color:var(--blue-d);font-weight:600;margin:.6rem 0;line-height:1.5;}
+
+/* ── SUBJECT TOPIC CARDS ── */
+.topic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem;}
+.topic-card{background:white;border-radius:16px;box-shadow:0 3px 14px var(--sh);overflow:hidden;border-top:4px solid;}
+.topic-card-hdr{padding:.7rem 1.1rem;display:flex;align-items:center;gap:8px;}
+.topic-card-hdr h3{font-size:.9rem;font-weight:800;flex:1;}
+.topic-badge{font-size:.68rem;font-weight:700;padding:2px 8px;border-radius:999px;}
+.topic-list{padding:.3rem 0 .6rem;}
+.topic-item{display:flex;align-items:center;gap:9px;padding:.45rem 1.1rem;cursor:pointer;transition:background .15s;user-select:none;}
+.topic-item:hover{background:#f5faff;}
+.topic-item.done{background:#f0f8ff;}
+.topic-item input[type=checkbox]{width:16px;height:16px;border-radius:4px;accent-color:var(--blue-d);cursor:pointer;flex-shrink:0;}
+.topic-name{font-size:.82rem;font-weight:600;color:var(--text);flex:1;}
+.topic-item.done .topic-name{text-decoration:line-through;color:var(--soft);}
+.topic-tag{font-size:.64rem;font-weight:700;padding:2px 7px;border-radius:999px;white-space:nowrap;}
+.tt-pre{background:var(--blue-l);color:var(--blue-d);}
+.tt-main{background:var(--teal-l);color:var(--teal-d);}
+.tt-both{background:var(--purp-l);color:var(--purp-d);}
+.tt-rbi{background:var(--peach-l);color:var(--peach-d);}
+
+/* ── SYLLABUS ── */
+.subj-bars{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.7rem;margin-bottom:1.2rem;}
+.sb-item{background:white;border-radius:12px;padding:.7rem 1rem;box-shadow:0 2px 8px var(--sh);}
+.sb-label{font-size:.78rem;font-weight:700;color:var(--text);display:block;margin-bottom:.4rem;}
+.sb-bar-w{background:#e8f2fc;border-radius:999px;height:7px;overflow:hidden;margin-bottom:.3rem;}
+.sb-bar-f{height:7px;border-radius:999px;transition:width .5s;}
+.sb-count{font-size:.7rem;font-weight:700;color:var(--soft);}
+
+.syl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:1rem;}
+.syl-card{background:white;border-radius:16px;box-shadow:0 3px 14px var(--sh);overflow:hidden;}
+.syl-hdr{padding:.8rem 1.1rem;display:flex;align-items:center;gap:8px;border-bottom:2px solid;}
+.shl{font-family:'Quicksand',sans-serif;font-size:.95rem;font-weight:700;}
+.syl-prog-lbl{margin-left:auto;font-size:.72rem;font-weight:700;padding:2px 9px;border-radius:999px;}
+.syl-mini-bar{height:4px;}
+.syl-mini-fill{height:4px;transition:width .5s;}
+.syl-list{padding:.3rem 0 .6rem;}
+.syl-item{display:flex;align-items:center;gap:9px;padding:.45rem 1.1rem;cursor:pointer;transition:background .15s;user-select:none;}
+.syl-item:hover{background:#f5faff;}
+.syl-item.done{background:#eef6ff;}
+.syl-item input[type=checkbox]{width:16px;height:16px;border-radius:4px;accent-color:var(--blue-d);cursor:pointer;flex-shrink:0;}
+.syl-name{font-size:.82rem;font-weight:600;color:var(--text);flex:1;}
+.syl-item.done .syl-name{text-decoration:line-through;color:var(--soft);}
+.syl-tier{font-size:.64rem;font-weight:700;padding:2px 7px;border-radius:999px;white-space:nowrap;}
+
+.mascots{display:flex;justify-content:center;gap:14px;font-size:1.8rem;margin:.6rem 0;flex-wrap:wrap;}
+.mascots span{animation:fl 4s ease-in-out infinite;cursor:default;}
+.mascots span:nth-child(2){animation-delay:.6s;}.mascots span:nth-child(3){animation-delay:1.2s;}
+.mascots span:nth-child(4){animation-delay:1.8s;}.mascots span:nth-child(5){animation-delay:2.4s;}
+</style>
+</head>
+<body>
+
+<span class="deco">🏦</span>
+<span class="deco">📊</span>
+<span class="deco">💰</span>
+<span class="deco">📝</span>
+<span class="deco">🎯</span>
+<span class="deco">✨</span>
+<span class="deco">📚</span>
+
+<header>
+  <span class="hico">🏦</span>
+  <h1>Bank Exams Study Guide</h1>
+  <p>IBPS PO · SBI PO · IBPS Clerk · SBI Clerk · RBI Grade B · IBPS RRB &nbsp;|&nbsp; Prelims + Mains</p>
+</header>
+
+<div class="ov-wrap">
+  <div class="ov-card">
+    <span class="ov-lbl">📈 Overall Progress</span>
+    <div class="ov-bar-w"><div class="ov-bar-f" id="ovBar" style="width:0%"></div></div>
+    <span class="ov-stat" id="ovStat">0 / 0 topics</span>
+    <span class="ov-pct" id="ovPct">0%</span>
+    <button class="ov-reset" onclick="resetAll()">Reset</button>
+  </div>
+</div>
+
+<nav>
+  <button class="nbtn active" data-t="pattern" onclick="go('pattern',this)">📋 Exam Pattern</button>
+  <button class="nbtn" data-t="syllabus" onclick="go('syllabus',this)">✅ Syllabus Tracker</button>
+  <div class="nav-sep">📚 Subjects</div>
+  <button class="nbtn" data-t="quant" onclick="go('quant',this)">🔢 Quantitative Aptitude</button>
+  <button class="nbtn" data-t="reasoning" onclick="go('reasoning',this)">🧠 Reasoning</button>
+  <button class="nbtn" data-t="english" onclick="go('english',this)">📖 English</button>
+  <button class="nbtn" data-t="banking" onclick="go('banking',this)">🏛️ Banking Awareness</button>
+  <button class="nbtn" data-t="computer" onclick="go('computer',this)">💻 Computer</button>
+  <button class="nbtn" data-t="di" onclick="go('di',this)">📊 Data Interpretation</button>
+  <button class="nbtn" data-t="finance" onclick="go('finance',this)">💹 Finance & Economy</button>
+</nav>
+
+<main>
+
+<!-- ══════════════════ EXAM PATTERN ══════════════════ -->
+<div class="tab active" id="tab-pattern">
+  <div class="shdr">
+    <span class="ico">📋</span>
+    <div><h2>Exam Pattern — All Bank Exams</h2><p>Section-wise marks, questions & time for each exam</p></div>
+  </div>
+  <div class="mascots"><span>🏦</span><span>🎯</span><span>💡</span><span>📊</span><span>✨</span></div>
+
+  <div class="exam-tabs">
+    <button class="etab active" onclick="showExam('ibpsPO',this)">IBPS PO</button>
+    <button class="etab" onclick="showExam('sbiPO',this)">SBI PO</button>
+    <button class="etab" onclick="showExam('ibpsClerk',this)">IBPS Clerk</button>
+    <button class="etab" onclick="showExam('sbiClerk',this)">SBI Clerk</button>
+    <button class="etab" onclick="showExam('rbi',this)">RBI Grade B</button>
+    <button class="etab" onclick="showExam('rrb',this)">IBPS RRB</button>
+  </div>
+
+  <!-- IBPS PO -->
+  <div class="epanel active" id="ep-ibpsPO">
+    <div class="stage-label sl-pre">🟦 Prelims — IBPS PO</div>
+    <table class="pat-table">
+      <thead><tr><th>Section</th><th>Questions</th><th>Marks</th><th>Time</th></tr></thead>
+      <tbody>
+        <tr><td>English Language</td><td>30</td><td>30</td><td>20 min</td></tr>
+        <tr><td>Quantitative Aptitude</td><td>35</td><td><strong>30</strong></td><td>20 min</td></tr>
+        <tr><td>Reasoning Ability</td><td>35</td><td><strong>40</strong></td><td>20 min</td></tr>
+        <tr><td><strong>Total</strong></td><td><strong>100</strong></td><td><strong>100</strong></td><td><strong>60 min</strong></td></tr>
+      </tbody>
+    </table>
+    <div class="note">⚠️ Revised in 2025: Quant = 30 marks, Reasoning = 40 marks &nbsp;|&nbsp; -0.25 per wrong answer &nbsp;|&nbsp; Sectional cut-offs apply</div>
+
+    <div class="stage-label sl-main" style="margin-top:1rem">🟩 Mains — IBPS PO (Revised 2025)</div>
+    <table class="pat-table">
+      <thead><tr><th>Section</th><th>Questions</th><th>Marks</th><th>Time</th></tr></thead>
+      <tbody>
+        <tr><td>Reasoning <em style="font-size:.72rem;color:var(--soft)">(Computer Aptitude removed)</em></td><td><strong>40</strong></td><td>60</td><td><strong>50 min</strong></td></tr>
+        <tr><td>Data Analysis & Interpretation</td><td>35</td><td><strong>50</strong></td><td>45 min</td></tr>
+        <tr><td>General/Economy/Banking/Digital/Financial Awareness + RBI Circulars</td><td><strong>35</strong></td><td><strong>50</strong></td><td><strong>25 min</strong></td></tr>
+        <tr><td>English Language</td><td>35</td><td>40</td><td>40 min</td></tr>
+        <tr><td><strong>Objective Total</strong></td><td><strong>145</strong></td><td><strong>200</strong></td><td><strong>160 min</strong></td></tr>
+        <tr><td>Descriptive (Letter + Essay)</td><td>2</td><td>25</td><td>30 min</td></tr>
+        <tr><td><strong>Grand Total</strong></td><td>—</td><td><strong>225</strong></td><td><strong>190 min</strong></td></tr>
+      </tbody>
+    </table>
+    <div class="info-box">📌 Interview: 100 marks &nbsp;|&nbsp; Final Merit = Mains (80%) + Interview (20%) &nbsp;|&nbsp; Computer Aptitude section removed from Mains in 2025</div>
+  </div>
+
+  <!-- SBI PO -->
+  <div class="epanel" id="ep-sbiPO">
+    <div class="stage-label sl-pre">🟦 Prelims — SBI PO</div>
+    <table class="pat-table">
+      <thead><tr><th>Section</th><th>Questions</th><th>Marks</th><th>Time</th></tr></thead>
+      <tbody>
+        <tr><td>English Language</td><td>30</td><td>30</td><td>20 min</td></tr>
+        <tr><td>Quantitative Aptitude</td><td>35</td><td><strong>30</strong></td><td>20 min</td></tr>
+        <tr><td>Reasoning Ability</td><td>35</td><td><strong>40</strong></td><td>20 min</td></tr>
+        <tr><td><strong>Total</strong></td><td><strong>100</strong></td><td><strong>100</strong></td><td><strong>60 min</strong></td></tr>
+      </tbody>
+    </table>
+    <div class="note">⚠️ -0.25 per wrong answer &nbsp;|&nbsp; Sectional timing is strict &nbsp;|&nbsp; Quant = 30 marks, Reasoning = 40 marks (revised)</div>
+
+    <div class="stage-label sl-main" style="margin-top:1rem">🟩 Mains — SBI PO</div>
+    <table class="pat-table">
+      <thead><tr><th>Section</th><th>Questions</th><th>Marks</th><th>Time</th></tr></thead>
+      <tbody>
+        <tr><td>Data Analysis & Interpretation</td><td>35</td><td>60</td><td>45 min</td></tr>
+        <tr><td>Reasoning & Computer Aptitude</td><td>45</td><td>60</td><td>60 min</td></tr>
+        <tr><td>General/Economy/Banking Awareness</td><td>40</td><td>40</td><td>35 min</td></tr>
+        <tr><td>English Language</td><td>35</td><td>40</td><td>40 min</td></tr>
+        <tr><td><strong>Objective Total</strong></td><td><strong>155</strong></td><td><strong>200</strong></td><td><strong>180 min</strong></td></tr>
+        <tr><td>Descriptive (Letter + Essay)</td><td>2</td><td>50</td><td>30 min</td></tr>
+      </tbody>
+    </table>
+    <div class="info-box">📌 Group Exercise + Interview: 30 marks &nbsp;|&nbsp; SBI Mains has higher descriptive weightage than IBPS</div>
+  </div>
+
+  <!-- IBPS Clerk -->
+  <div class="epanel" id="ep-ibpsClerk">
+    <div class="stage-label sl-pre">🟦 Prelims — IBPS Clerk</div>
+    <table class="pat-table">
+      <thead><tr><th>Section</th><th>Questions</th><th>Marks</th><th>Time</th></tr></thead>
+      <tbody>
+        <tr><td>English Language</td><td>30</td><td>30</td><td>20 min</td></tr>
+        <tr><td>Numerical Ability</td><td>35</td><td>35</td><td>20 min</td></tr>
+        <tr><td>Reasoning Ability</td><td>35</td><td>35</td><td>20 min</td></tr>
+        <tr><td><strong>Total</strong></td><td><strong>100</strong></td><td><strong>100</strong></td><td><strong>60 min</strong></td></tr>
+      </tbody>
+    </table>
+
+    <div class="stage-label sl-main" style="margin-top:1rem">🟩 Mains — IBPS Clerk</div>
+    <table class="pat-table">
+      <thead><tr><th>Section</th><th>Questions</th><th>Marks</th><th>Time</th></tr></thead>
+      <tbody>
+        <tr><td>General/Financial Awareness</td><td>50</td><td>50</td><td>35 min</td></tr>
+        <tr><td>English Language</td><td>40</td><td>40</td><td>35 min</td></tr>
+        <tr><td>Reasoning Ability & Computer Aptitude</td><td>50</td><td>60</td><td>45 min</td></tr>
+        <tr><td>Quantitative Aptitude</td><td>50</td><td>50</td><td>45 min</td></tr>
+        <tr><td><strong>Total</strong></td><td><strong>190</strong></td><td><strong>200</strong></td><td><strong>160 min</strong></td></tr>
+      </tbody>
+    </table>
+    <div class="note">⚠️ No Interview for Clerk posts &nbsp;|&nbsp; Mains score is final merit</div>
+  </div>
+
+  <!-- SBI Clerk -->
+  <div class="epanel" id="ep-sbiClerk">
+    <div class="stage-label sl-pre">🟦 Prelims — SBI Clerk (Junior Associate)</div>
+    <table class="pat-table">
+      <thead><tr><th>Section</th><th>Questions</th><th>Marks</th><th>Time</th></tr></thead>
+      <tbody>
+        <tr><td>English Language</td><td>30</td><td>30</td><td>20 min</td></tr>
+        <tr><td>Numerical Ability</td><td>35</td><td>35</td><td>20 min</td></tr>
+        <tr><td>Reasoning Ability</td><td>35</td><td>35</td><td>20 min</td></tr>
+        <tr><td><strong>Total</strong></td><td><strong>100</strong></td><td><strong>100</strong></td><td><strong>60 min</strong></td></tr>
+      </tbody>
+    </table>
+
+    <div class="stage-label sl-main" style="margin-top:1rem">🟩 Mains — SBI Clerk</div>
+    <table class="pat-table">
+      <thead><tr><th>Section</th><th>Questions</th><th>Marks</th><th>Time</th></tr></thead>
+      <tbody>
+        <tr><td>General/Financial Awareness</td><td>50</td><td>50</td><td>35 min</td></tr>
+        <tr><td>English Language</td><td>40</td><td>40</td><td>35 min</td></tr>
+        <tr><td>Quantitative Aptitude & DI</td><td>50</td><td>50</td><td>45 min</td></tr>
+        <tr><td>Reasoning Ability & Computer Aptitude</td><td>50</td><td>60</td><td>45 min</td></tr>
+        <tr><td><strong>Total</strong></td><td><strong>190</strong></td><td><strong>200</strong></td><td><strong>160 min</strong></td></tr>
+      </tbody>
+    </table>
+    <div class="note">⚠️ No Interview for Clerk posts &nbsp;|&nbsp; Local language test may be required</div>
+  </div>
+
+  <!-- RBI Grade B -->
+  <div class="epanel" id="ep-rbi">
+    <div class="stage-label sl-pre">🟦 Phase I — RBI Grade B</div>
+    <table class="pat-table">
+      <thead><tr><th>Section</th><th>Questions</th><th>Marks</th><th>Time</th></tr></thead>
+      <tbody>
+        <tr><td>General Awareness</td><td>80</td><td>80</td><td>25 min</td></tr>
+        <tr><td>English Language</td><td>30</td><td>30</td><td>25 min</td></tr>
+        <tr><td>Quantitative Aptitude</td><td>30</td><td>30</td><td>25 min</td></tr>
+        <tr><td>Reasoning</td><td>60</td><td>60</td><td>45 min</td></tr>
+        <tr><td><strong>Total</strong></td><td><strong>200</strong></td><td><strong>200</strong></td><td><strong>120 min</strong></td></tr>
+      </tbody>
+    </table>
+
+    <div class="stage-label sl-main" style="margin-top:1rem">🟩 Phase II — RBI Grade B</div>
+    <table class="pat-table">
+      <thead><tr><th>Paper</th><th>Type</th><th>Marks</th><th>Time</th></tr></thead>
+      <tbody>
+        <tr><td>Paper I: Economic & Social Issues</td><td>Objective + Descriptive</td><td>100</td><td>90 min</td></tr>
+        <tr><td>Paper II: English (Writing Skills)</td><td>Descriptive</td><td>100</td><td>90 min</td></tr>
+        <tr><td>Paper III: Finance & Management</td><td>Objective + Descriptive</td><td>100</td><td>90 min</td></tr>
+      </tbody>
+    </table>
+    <div class="info-box">📌 Interview: 50 marks &nbsp;|&nbsp; RBI Grade B is the most prestigious bank exam — very competitive cutoffs</div>
+  </div>
+
+  <!-- IBPS RRB -->
+  <div class="epanel" id="ep-rrb">
+    <div class="stage-label sl-pre">🟦 Prelims — IBPS RRB Officer Scale-I</div>
+    <table class="pat-table">
+      <thead><tr><th>Section</th><th>Questions</th><th>Marks</th><th>Time</th></tr></thead>
+      <tbody>
+        <tr><td>Reasoning</td><td>40</td><td>40</td><td>30 min</td></tr>
+        <tr><td>Quantitative Aptitude</td><td>40</td><td>40</td><td>30 min</td></tr>
+        <tr><td><strong>Total</strong></td><td><strong>80</strong></td><td><strong>80</strong></td><td><strong>45 min</strong></td></tr>
+      </tbody>
+    </table>
+    <div class="note">⚠️ RRB Prelims has NO English section — focus purely on Reasoning + Quant</div>
+
+    <div class="stage-label sl-main" style="margin-top:1rem">🟩 Mains — IBPS RRB Officer Scale-I</div>
+    <table class="pat-table">
+      <thead><tr><th>Section</th><th>Questions</th><th>Marks</th><th>Time</th></tr></thead>
+      <tbody>
+        <tr><td>Reasoning</td><td>40</td><td>50</td><td>30 min</td></tr>
+        <tr><td>Quantitative Aptitude</td><td>40</td><td>50</td><td>30 min</td></tr>
+        <tr><td>General Awareness</td><td>40</td><td>40</td><td>20 min</td></tr>
+        <tr><td>English / Hindi Language</td><td>40</td><td>40</td><td>30 min</td></tr>
+        <tr><td>Computer Knowledge</td><td>40</td><td>20</td><td>10 min</td></tr>
+        <tr><td><strong>Total</strong></td><td><strong>200</strong></td><td><strong>200</strong></td><td><strong>120 min</strong></td></tr>
+      </tbody>
+    </table>
+    <div class="stage-label sl-pre" style="margin-top:1rem">🟦 Prelims — IBPS RRB Office Assistant (Clerk)</div>
+    <table class="pat-table">
+      <thead><tr><th>Section</th><th>Questions</th><th>Marks</th><th>Time</th></tr></thead>
+      <tbody>
+        <tr><td>Reasoning</td><td>40</td><td>40</td><td>30 min</td></tr>
+        <tr><td>Numerical Ability</td><td>40</td><td>40</td><td>30 min</td></tr>
+        <tr><td><strong>Total</strong></td><td><strong>80</strong></td><td><strong>80</strong></td><td><strong>45 min</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════════════ SYLLABUS TRACKER ══════════════════ -->
+<div class="tab" id="tab-syllabus">
+  <div class="shdr">
+    <span class="ico">✅</span>
+    <div><h2>Complete Syllabus Tracker</h2><p>Check off topics as you finish them — progress is saved automatically</p></div>
+  </div>
+  <div class="subj-bars" id="subjBars"></div>
+  <div class="syl-grid" id="sylGrid"></div>
+</div>
+
+<!-- ══════════════════ QUANTITATIVE APTITUDE ══════════════════ -->
+<div class="tab" id="tab-quant">
+  <div class="shdr">
+    <span class="ico">🔢</span>
+    <div><h2>Quantitative Aptitude</h2><p>High-weightage in all bank exams — both Prelims & Mains</p></div>
+  </div>
+  <div class="topic-grid" id="tg-quant"></div>
+</div>
+
+<!-- ══════════════════ REASONING ══════════════════ -->
+<div class="tab" id="tab-reasoning">
+  <div class="shdr">
+    <span class="ico">🧠</span>
+    <div><h2>Reasoning Ability</h2><p>Puzzles & Seating are the highest-scoring in Mains</p></div>
+  </div>
+  <div class="topic-grid" id="tg-reasoning"></div>
+</div>
+
+<!-- ══════════════════ ENGLISH ══════════════════ -->
+<div class="tab" id="tab-english">
+  <div class="shdr">
+    <span class="ico">📖</span>
+    <div><h2>English Language</h2><p>Critical for PO & Clerk exams — Reading Comprehension carries max marks</p></div>
+  </div>
+  <div class="topic-grid" id="tg-english"></div>
+</div>
+
+<!-- ══════════════════ BANKING AWARENESS ══════════════════ -->
+<div class="tab" id="tab-banking">
+  <div class="shdr">
+    <span class="ico">🏛️</span>
+    <div><h2>General & Banking Awareness</h2><p>Only in Mains — scoring section if prepared well</p></div>
+  </div>
+  <div class="topic-grid" id="tg-banking"></div>
+</div>
+
+<!-- ══════════════════ COMPUTER ══════════════════ -->
+<div class="tab" id="tab-computer">
+  <div class="shdr">
+    <span class="ico">💻</span>
+    <div><h2>Computer Knowledge</h2><p>Mains only — easy scoring if basics are clear</p></div>
+  </div>
+  <div class="topic-grid" id="tg-computer"></div>
+</div>
+
+<!-- ══════════════════ DATA INTERPRETATION ══════════════════ -->
+<div class="tab" id="tab-di">
+  <div class="shdr">
+    <span class="ico">📊</span>
+    <div><h2>Data Analysis & Interpretation</h2><p>Mains only — most marks in PO Mains, need speed + accuracy</p></div>
+  </div>
+  <div class="topic-grid" id="tg-di"></div>
+</div>
+
+<!-- ══════════════════ FINANCE & ECONOMY ══════════════════ -->
+<div class="tab" id="tab-finance">
+  <div class="shdr">
+    <span class="ico">💹</span>
+    <div><h2>Finance, Economy & Management</h2><p>RBI Grade B Phase II & PO Mains awareness — deep knowledge needed</p></div>
+  </div>
+  <div class="topic-grid" id="tg-finance"></div>
+</div>
+
+</main>
+
+<!-- PWA Install Banner -->
+<div id="pwaInstallBtn" style="display:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+  z-index:9999;background:linear-gradient(135deg,#1a4e8a,#1a7a66);color:white;border:none;
+  border-radius:999px;padding:12px 24px;font-family:'Nunito',sans-serif;font-size:.88rem;
+  font-weight:800;box-shadow:0 6px 24px rgba(26,78,138,.35);cursor:pointer;align-items:center;
+  gap:8px;white-space:nowrap;" onclick="installPWA()">
+  📲 Add to Home Screen
+</div>
+
+<script>
+// ══════════════════════════════════════════════
+// DATA
+// ══════════════════════════════════════════════
+const SUBJECTS = {
+  quant:{
+    label:"🔢 Quantitative Aptitude", color:"#fde68a", dark:"#a06a00",
+    bar:"linear-gradient(90deg,#fde68a,#f0a500)",
+    groups:[
+      { name:"Arithmetic", color:"#fde68a", dark:"#a06a00", topics:[
+        {n:"Percentage",t:"both"},{n:"Profit & Loss",t:"both"},{n:"Simple & Compound Interest",t:"both"},
+        {n:"Ratio & Proportion",t:"both"},{n:"Average",t:"both"},{n:"Ages Problems",t:"both"},
+        {n:"Partnership",t:"both"},{n:"Mixtures & Alligations",t:"both"},
+      ]},
+      { name:"Speed, Time & Work", color:"#fde68a", dark:"#a06a00", topics:[
+        {n:"Time, Speed & Distance",t:"both"},{n:"Boats & Streams",t:"both"},
+        {n:"Trains",t:"both"},{n:"Time & Work",t:"both"},{n:"Pipes & Cisterns",t:"both"},
+      ]},
+      { name:"Number System & Algebra", color:"#fde68a", dark:"#a06a00", topics:[
+        {n:"Simplification & Approximation",t:"pre"},{n:"Number Series",t:"pre"},
+        {n:"Quadratic Equations",t:"pre"},{n:"Linear Equations",t:"both"},
+        {n:"Number System — HCF & LCM",t:"both"},{n:"Mensuration 2D & 3D",t:"main"},
+        {n:"Permutation & Combination",t:"main"},{n:"Probability",t:"main"},
+        {n:"Data Sufficiency (Quant-based)",t:"main"},
+      ]},
+    ]
+  },
+  reasoning:{
+    label:"🧠 Reasoning Ability", color:"#c9b8f5", dark:"#5030a0",
+    bar:"linear-gradient(90deg,#c9b8f5,#7b5ce8)",
+    groups:[
+      { name:"Puzzles & Arrangements", color:"#c9b8f5", dark:"#5030a0", topics:[
+        {n:"Seating Arrangement — Linear",t:"both"},{n:"Seating Arrangement — Circular",t:"both"},
+        {n:"Floor / Box / Month Puzzles",t:"both"},{n:"Scheduling Puzzles",t:"main"},
+        {n:"Double Line-up Puzzles",t:"main"},
+      ]},
+      { name:"Logic & Deduction", color:"#c9b8f5", dark:"#5030a0", topics:[
+        {n:"Syllogisms",t:"both"},{n:"Inequalities (Mathematical)",t:"both"},
+        {n:"Statement & Conclusions",t:"main"},{n:"Statement & Assumptions",t:"main"},
+        {n:"Course of Action",t:"main"},{n:"Critical Reasoning",t:"main"},
+        {n:"Data Sufficiency",t:"main"},
+      ]},
+      { name:"Miscellaneous", color:"#c9b8f5", dark:"#5030a0", topics:[
+        {n:"Coding-Decoding",t:"both"},{n:"Blood Relations",t:"both"},
+        {n:"Direction & Distance",t:"both"},{n:"Order & Ranking",t:"both"},
+        {n:"Alphanumeric Series",t:"pre"},{n:"Input-Output (Machine)",t:"main"},
+        {n:"Logical Connectives",t:"main"},
+      ]},
+    ]
+  },
+  english:{
+    label:"📖 English Language", color:"#f7a8c4", dark:"#c2406a",
+    bar:"linear-gradient(90deg,#f7a8c4,#e0508a)",
+    groups:[
+      { name:"Comprehension", color:"#f7a8c4", dark:"#c2406a", topics:[
+        {n:"Reading Comprehension",t:"both"},{n:"Cloze Test",t:"both"},
+        {n:"Para Jumbles",t:"both"},{n:"Para Completion / Summary",t:"main"},
+        {n:"Odd Sentence Out",t:"main"},
+      ]},
+      { name:"Grammar & Usage", color:"#f7a8c4", dark:"#c2406a", topics:[
+        {n:"Error Spotting",t:"both"},{n:"Sentence Improvement",t:"both"},
+        {n:"Phrase Replacement",t:"both"},{n:"Fill in the Blanks",t:"both"},
+        {n:"Double Fillers",t:"main"},{n:"Word Usage / Vocabulary",t:"both"},
+        {n:"Starters / Sentence Connectors (SBI)",t:"main"},
+        {n:"Column-based Sentence Matching",t:"main"},
+      ]},
+      { name:"Descriptive (PO Mains)", color:"#f7a8c4", dark:"#c2406a", topics:[
+        {n:"Formal Letter Writing",t:"main"},{n:"Essay Writing",t:"main"},
+        {n:"Precis Writing",t:"main"},{n:"Report Writing",t:"main"},
+      ]},
+    ]
+  },
+  banking:{
+    label:"🏛️ Banking & General Awareness", color:"#4bc9b0", dark:"#1a7a66",
+    bar:"linear-gradient(90deg,#4bc9b0,#1a9e80)",
+    groups:[
+      { name:"Banking Fundamentals", color:"#4bc9b0", dark:"#1a7a66", topics:[
+        {n:"History of Banking in India",t:"main"},{n:"Types of Banks & NBFCs",t:"main"},
+        {n:"RBI — Functions & Structure",t:"main"},{n:"Monetary Policy — Repo, CRR, SLR, MSF",t:"main"},
+        {n:"Banking Regulation Act 1949",t:"main"},{n:"Negotiable Instruments Act",t:"main"},
+        {n:"Priority Sector Lending",t:"main"},{n:"Financial Inclusion Schemes",t:"main"},
+      ]},
+      { name:"Financial Institutions", color:"#4bc9b0", dark:"#1a7a66", topics:[
+        {n:"SEBI — Functions & SEBI Act",t:"main"},{n:"IRDAI — Insurance Regulation",t:"main"},
+        {n:"NABARD — Rural Banking",t:"main"},{n:"SIDBI & EXIM Bank",t:"main"},
+        {n:"Capital Markets — Stocks & Bonds",t:"main"},{n:"Mutual Funds Basics",t:"main"},
+        {n:"Payment Banks & Small Finance Banks",t:"main"},
+      ]},
+      { name:"Current Affairs", color:"#4bc9b0", dark:"#1a7a66", topics:[
+        {n:"Current Affairs — Banking & Finance",t:"main"},{n:"Government Schemes (PM Jan Dhan, Mudra, etc.)",t:"main"},
+        {n:"Budget Key Highlights",t:"main"},{n:"Economic Survey Key Points",t:"main"},
+        {n:"Appointments — Banking & Finance",t:"main"},{n:"International Organisations (IMF, World Bank, ADB)",t:"main"},
+        {n:"Awards & Honours",t:"main"},{n:"Sports & National Events",t:"main"},
+      ]},
+      { name:"Static GK", color:"#4bc9b0", dark:"#1a7a66", topics:[
+        {n:"Books & Authors — Banking & Economics",t:"main"},{n:"Currencies & Capitals",t:"main"},
+        {n:"National Parks & Wildlife Sanctuaries",t:"main"},{n:"Important Days & Themes",t:"main"},
+        {n:"Headquarters of Banks & Organisations",t:"main"},{n:"Taglines of Banks",t:"main"},
+      ]},
+      { name:"Digital & Financial Awareness (New)", color:"#4bc9b0", dark:"#1a7a66", topics:[
+        {n:"UPI, IMPS, NEFT, RTGS — Differences",t:"main"},{n:"Digital Payment Systems in India",t:"main"},
+        {n:"RBI Circulars & Guidelines (Recent)",t:"main"},{n:"Fintech & Cryptocurrency Basics",t:"main"},
+        {n:"Account Aggregator Framework",t:"main"},{n:"CBDC — Digital Rupee",t:"main"},
+      ]},
+    ]
+  },
+  computer:{
+    label:"💻 Computer Knowledge", color:"#9ec9f5", dark:"#1a6eb5",
+    bar:"linear-gradient(90deg,#9ec9f5,#4090e0)",
+    groups:[
+      { name:"Hardware & Basics", color:"#9ec9f5", dark:"#1a6eb5", topics:[
+        {n:"Computer Generations & Types",t:"main"},{n:"Input & Output Devices",t:"main"},
+        {n:"CPU — ALU, CU, Registers",t:"main"},{n:"Memory — RAM, ROM, Cache",t:"main"},
+        {n:"Storage Devices & Capacities",t:"main"},
+      ]},
+      { name:"Software & OS", color:"#9ec9f5", dark:"#1a6eb5", topics:[
+        {n:"Operating System — Types & Functions",t:"main"},{n:"Windows Shortcuts & Features",t:"main"},
+        {n:"MS Word — Features & Shortcuts",t:"main"},{n:"MS Excel — Formulas & Functions",t:"main"},
+        {n:"MS PowerPoint Features",t:"main"},{n:"Number Systems (Binary, Hex)",t:"main"},
+      ]},
+      { name:"Internet & Security", color:"#9ec9f5", dark:"#1a6eb5", topics:[
+        {n:"Networking — LAN, WAN, MAN",t:"main"},{n:"Internet — HTTP, DNS, IP, URL",t:"main"},
+        {n:"Cybersecurity — Malware & Phishing",t:"main"},{n:"Encryption & Firewall",t:"main"},
+        {n:"DBMS & SQL Basics",t:"main"},{n:"Programming Languages Overview",t:"main"},
+      ]},
+    ]
+  },
+  di:{
+    label:"📊 Data Interpretation", color:"#8dd8b8", dark:"#237a56",
+    bar:"linear-gradient(90deg,#8dd8b8,#3aaa70)",
+    groups:[
+      { name:"Chart Types", color:"#8dd8b8", dark:"#237a56", topics:[
+        {n:"DI — Tables (Simple)",t:"main"},{n:"DI — Tables (Missing Data)",t:"main"},
+        {n:"DI — Bar Charts",t:"main"},{n:"DI — Line Graphs",t:"main"},
+        {n:"DI — Pie Charts",t:"main"},{n:"DI — Mixed / Composite Charts",t:"main"},
+      ]},
+      { name:"Advanced & New-Pattern DI (PYQ)", color:"#8dd8b8", dark:"#237a56", topics:[
+        {n:"DI — Caselet (Paragraph-based)",t:"main"},{n:"DI — Arithmetic-based (P&L / SI-CI)",t:"main"},
+        {n:"DI — Time-Series Analysis",t:"main"},{n:"DI — Scatter Charts (New Pattern)",t:"main"},
+        {n:"DI — Stock / Candlestick Charts",t:"main"},{n:"DI — Funnel Charts",t:"main"},
+        {n:"DI — Sunburst / Radar Charts",t:"main"},{n:"DI — Venn Diagram Sets",t:"main"},
+        {n:"DI — Two-Variable / Matrix Sets",t:"main"},
+      ]},
+    ]
+  },
+  finance:{
+    label:"💹 Finance, Economy & Management", color:"#ffb894", dark:"#b05000",
+    bar:"linear-gradient(90deg,#ffb894,#e07030)",
+    groups:[
+      { name:"Indian Economy", color:"#ffb894", dark:"#b05000", topics:[
+        {n:"GDP, GNP, NDP Concepts",t:"rbi"},{n:"Inflation — Types & Measurement (WPI, CPI)",t:"rbi"},
+        {n:"Fiscal Policy — Deficit, FRBM Act",t:"rbi"},{n:"Monetary Policy — Instruments & Objectives",t:"rbi"},
+        {n:"Balance of Payments",t:"rbi"},{n:"Foreign Exchange & FEMA",t:"rbi"},
+        {n:"International Trade & WTO",t:"rbi"},{n:"Economic Survey Highlights",t:"rbi"},
+      ]},
+      { name:"Financial Markets", color:"#ffb894", dark:"#b05000", topics:[
+        {n:"Money Market — Call Money, T-Bills, CP",t:"rbi"},{n:"Capital Market — Primary & Secondary",t:"rbi"},
+        {n:"Derivatives — Futures & Options",t:"rbi"},{n:"Debt Markets & Bond Pricing",t:"rbi"},
+        {n:"Financial Inclusion & Fintech",t:"rbi"},
+      ]},
+      { name:"Management (RBI Phase II)", color:"#ffb894", dark:"#b05000", topics:[
+        {n:"Management Theories — Classical, Modern",t:"rbi"},{n:"Leadership Styles",t:"rbi"},
+        {n:"Organisational Behaviour",t:"rbi"},{n:"HRM — Recruitment & Training",t:"rbi"},
+        {n:"Marketing — 4Ps & Banking Marketing",t:"rbi"},
+      ]},
+    ]
+  }
+};
+
+// ══════════════════════════════════════════════
+// STORAGE
+// ══════════════════════════════════════════════
+function getSaved(){ try{return JSON.parse(localStorage.getItem('bank25')||'{}');}catch{return{};} }
+function setSaved(d){ localStorage.setItem('bank25',JSON.stringify(d)); }
+
+// ══════════════════════════════════════════════
+// BUILD TOPIC GRIDS (per subject tab)
+// ══════════════════════════════════════════════
+function buildTopicGrid(subj){
+  const saved=getSaved();
+  const d=SUBJECTS[subj];
+  const el=document.getElementById('tg-'+subj);
+  el.innerHTML='';
+  d.groups.forEach(grp=>{
+    const card=document.createElement('div');
+    card.className='topic-card';
+    card.style.borderTopColor=grp.color;
+    card.innerHTML=`<div class="topic-card-hdr" style="background:${grp.color}28">
+      <h3 style="color:${grp.dark}">${grp.name}</h3></div><div class="topic-list" id="tl-${subj}-${grp.name.replace(/\s/g,'_')}"></div>`;
+    el.appendChild(card);
+    const list=card.querySelector('.topic-list');
+    grp.topics.forEach(t=>{
+      const key=subj+':'+t.n;
+      const isDone=!!saved[key];
+      const tagCls=t.t==='pre'?'tt-pre':t.t==='main'?'tt-main':t.t==='rbi'?'tt-rbi':'tt-both';
+      const tagTxt=t.t==='pre'?'Prelims':t.t==='main'?'Mains':t.t==='rbi'?'RBI Only':'Pre+Mains';
+      const lbl=document.createElement('label');
+      lbl.className='topic-item'+(isDone?' done':'');
+      lbl.innerHTML=`<input type="checkbox" ${isDone?'checked':''} data-key="${key}">
+        <span class="topic-name">${t.n}</span>
+        <span class="topic-tag ${tagCls}">${tagTxt}</span>`;
+      lbl.querySelector('input').addEventListener('change',function(){
+        const s=getSaved();
+        if(this.checked) s[this.dataset.key]=1; else delete s[this.dataset.key];
+        setSaved(s);lbl.classList.toggle('done',this.checked);
+        updateOverall();buildSyllabus();
+      });
+      list.appendChild(lbl);
+    });
+  });
+}
+
+// ══════════════════════════════════════════════
+// BUILD SYLLABUS CHECKLIST
+// ══════════════════════════════════════════════
+function buildSyllabus(){
+  const saved=getSaved();
+  // bars
+  const barsEl=document.getElementById('subjBars');
+  barsEl.innerHTML='';
+  Object.entries(SUBJECTS).forEach(([k,d])=>{
+    const all=d.groups.flatMap(g=>g.topics);
+    const done=all.filter(t=>saved[k+':'+t.n]).length;
+    const total=all.length;
+    const pct=total?Math.round(done/total*100):0;
+    barsEl.innerHTML+=`<div class="sb-item">
+      <span class="sb-label">${d.label}</span>
+      <div class="sb-bar-w"><div class="sb-bar-f" style="width:${pct}%;background:${d.bar}"></div></div>
+      <span class="sb-count">${done} / ${total} topics &nbsp;·&nbsp; ${pct}%</span></div>`;
+  });
+  // grid
+  const grid=document.getElementById('sylGrid');
+  grid.innerHTML='';
+  Object.entries(SUBJECTS).forEach(([k,d])=>{
+    const all=d.groups.flatMap(g=>g.topics);
+    const done=all.filter(t=>saved[k+':'+t.n]).length;
+    const total=all.length;
+    const pct=total?Math.round(done/total*100):0;
+    const card=document.createElement('div');
+    card.className='syl-card';
+    card.innerHTML=`
+      <div class="syl-hdr" style="background:${d.color}28;border-bottom-color:${d.color}70">
+        <span class="shl" style="color:${d.dark}">${d.label}</span>
+        <span class="syl-prog-lbl" style="background:${d.color}60;color:${d.dark}">${done}/${total} · ${pct}%</span>
+      </div>
+      <div class="syl-mini-bar" style="background:#e8f2fc">
+        <div class="syl-mini-fill" style="width:${pct}%;background:${d.bar}"></div>
+      </div>
+      <div class="syl-list" id="sl-${k}"></div>`;
+    grid.appendChild(card);
+    const list=card.querySelector(`#sl-${k}`);
+    d.groups.forEach(grp=>{
+      grp.topics.forEach(t=>{
+        const key=k+':'+t.n;
+        const isDone=!!saved[key];
+        const tagCls=t.t==='pre'?'tt-pre':t.t==='main'?'tt-main':t.t==='rbi'?'tt-rbi':'tt-both';
+        const tagTxt=t.t==='pre'?'Prelims':t.t==='main'?'Mains':t.t==='rbi'?'RBI Only':'Pre+Mains';
+        const lbl=document.createElement('label');
+        lbl.className='syl-item'+(isDone?' done':'');
+        lbl.innerHTML=`<input type="checkbox" ${isDone?'checked':''} data-key="${key}" data-subj="${k}">
+          <span class="syl-name">${t.n}</span>
+          <span class="syl-tier ${tagCls}">${tagTxt}</span>`;
+        lbl.querySelector('input').addEventListener('change',function(){
+          const s=getSaved();
+          if(this.checked) s[this.dataset.key]=1; else delete s[this.dataset.key];
+          setSaved(s);lbl.classList.toggle('done',this.checked);
+          updateOverall();buildSyllabus();
+        });
+        list.appendChild(lbl);
+      });
+    });
+  });
+}
+
+function updateOverall(){
+  const saved=getSaved();
+  let total=0,done=0;
+  Object.entries(SUBJECTS).forEach(([k,d])=>{
+    const all=d.groups.flatMap(g=>g.topics);
+    total+=all.length;
+    done+=all.filter(t=>saved[k+':'+t.n]).length;
+  });
+  const pct=total?Math.round(done/total*100):0;
+  document.getElementById('ovBar').style.width=pct+'%';
+  document.getElementById('ovStat').textContent=done+' / '+total+' topics';
+  document.getElementById('ovPct').textContent=pct+'%';
+}
+
+function resetAll(){
+  if(confirm('Reset ALL progress? This cannot be undone! 😢')){
+    localStorage.removeItem('bank25');
+    Object.keys(SUBJECTS).forEach(k=>buildTopicGrid(k));
+    buildSyllabus();updateOverall();
+  }
+}
+
+function go(id,btn){
+  document.querySelectorAll('.tab').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nbtn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function showExam(id,btn){
+  document.querySelectorAll('.epanel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.etab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('ep-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// Init
+Object.keys(SUBJECTS).forEach(k=>buildTopicGrid(k));
+buildSyllabus();
+updateOverall();
+
+// ── PWA Service Worker ──
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>{
+    navigator.serviceWorker.register('./sw.js')
+      .then(r=>console.log('✅ Bank Guide PWA ready:',r.scope))
+      .catch(e=>console.warn('SW failed:',e));
+  });
+}
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt',(e)=>{
+  e.preventDefault();deferredPrompt=e;
+  const btn=document.getElementById('pwaInstallBtn');
+  if(btn) btn.style.display='flex';
+});
+window.addEventListener('appinstalled',()=>{
+  const btn=document.getElementById('pwaInstallBtn');
+  if(btn) btn.style.display='none';
+  deferredPrompt=null;
+});
+function installPWA(){
+  if(!deferredPrompt) return;
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.then(()=>{deferredPrompt=null;});
+}
+</script>
+</body>
+</html>
